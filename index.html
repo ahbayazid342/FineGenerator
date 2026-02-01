@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Late Fine Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-animation {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Fun Landing Page Animations */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bounce-animation {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .wiggle-animation {
+            animation: wiggle 1s ease-in-out infinite;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .rotate-slow {
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Floating emojis */
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            100% { 
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .float-up {
+            animation: floatUp 10s linear infinite;
+        }
+
+        /* Dancing animation */
+        @keyframes dance {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-15deg) scale(1.1); }
+            50% { transform: rotate(15deg) scale(0.9); }
+            75% { transform: rotate(-10deg) scale(1.15); }
+        }
+
+        .dance-animation {
+            animation: dance 0.5s ease-in-out infinite;
+        }
+
+        /* Shake animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake-animation:hover {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* Rainbow text */
+        @keyframes rainbow {
+            0% { color: #ff0000; }
+            17% { color: #ff9900; }
+            33% { color: #ffff00; }
+            50% { color: #00ff00; }
+            67% { color: #0099ff; }
+            83% { color: #9900ff; }
+            100% { color: #ff0000; }
+        }
+
+        .rainbow-text {
+            animation: rainbow 3s linear infinite;
+        }
+
+        /* Blink animation */
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0; }
+        }
+
+        .blink-animation {
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        /* Balloon Image Sidebar */
+        .balloon-container {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-55%) translateX(-10px); }
+        }
+
+        .balloon-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid #ff6b9d;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4),
+                        inset -5px -5px 15px rgba(255, 255, 255, 0.6);
+            object-fit: cover;
+            animation: floatBalloon 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        /* Balloon String */
+        .balloon-string {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, #ff6b9d, transparent);
+            transform-origin: top;
+        }
+
+        @keyframes swingString {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            50% { transform: translateX(-50%) rotate(5deg); }
+        }
+
+        .balloon-string {
+            animation: swingString 3s ease-in-out infinite;
+        }
+
+        /* Small balloon knot */
+        .balloon-knot {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Hide on small screens */
+        @media (max-width: 768px) {
+            .balloon-container {
+                display: none;
+            }
+        }
+        /* Animated Gradient Background */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        /* Multiple Floating Balloons */
+        .floating-balloon {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3),
+                        inset -5px -5px 15px rgba(255, 255, 255, 0.6),
+                        0 0 20px rgba(255, 255, 255, 0.5);
+            object-fit: cover;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes floatAcross1 {
+            0% { 
+                left: -100px; 
+                top: 20%; 
+                transform: translateY(0) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg); 
+            }
+            100% { 
+                left: 110%; 
+                top: 15%; 
+                transform: translateY(0) rotate(360deg); 
+            }
+        }
+
+        @keyframes floatAcross2 {
+            0% { 
+                right: -100px; 
+                top: 40%; 
+                transform: translateY(0) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-40px) rotate(-180deg); 
+            }
+            100% { 
+                right: 110%; 
+                top: 35%; 
+                transform: translateY(0) rotate(-360deg); 
+            }
+        }
+
+        @keyframes floatAcross3 {
+            0% { 
+                left: -100px; 
+                bottom: 20%; 
+                transform: translateY(0) scale(1) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-50px) scale(1.2) rotate(180deg); 
+            }
+            100% { 
+                left: 110%; 
+                bottom: 15%; 
+                transform: translateY(0) scale(1) rotate(360deg); 
+            }
+        }
+
+        @keyframes floatAcross4 {
+            0% { 
+                right: -100px; 
+                top: 60%; 
+                transform: translateX(0) translateY(0) rotate(0deg); 
+            }
+            25% { 
+                transform: translateX(-20px) translateY(-20px) rotate(90deg); 
+            }
+            75% { 
+                transform: translateX(-20px) translateY(20px) rotate(270deg); 
+            }
+            100% { 
+                right: 110%; 
+                top: 55%; 
+                transform: translateX(0) translateY(0) rotate(360deg); 
+            }
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { 
+                top: 10%; 
+                transform: translateX(-50%) scale(1); 
+            }
+            50% { 
+                top: 80%; 
+                transform: translateX(-50%) scale(1.1) rotate(10deg); 
+            }
+        }
+
+        /* Glowing card effect */
+        .glow-card {
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3),
+                        0 10px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sparkle effect */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        /* Balloon breathing/pulsating animation */
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .balloon-breathe {
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        /* Modal/Popup Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        @keyframes modalBounce {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.02) translateY(-5px); }
+        }
+
+        .modal-content.bounce {
+            animation: modalBounce 0.5s ease;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 0, 0, 0.1);
+            color: #ef4444;
+            border: 2px solid #ef4444;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            pointer-events: auto;
+        }
+
+        .close-button:hover {
+            background: #ef4444;
+            color: white;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        /* Crying/Sad Effects */
+        @keyframes fallTear {
+            0% { 
+                top: -20px;
+                opacity: 1;
+            }
+            100% { 
+                top: 100%;
+                opacity: 0.3;
+            }
+        }
+
+        .tear {
+            position: absolute;
+            font-size: 2rem;
+            animation: fallTear linear;
+            pointer-events: none;
+        }
+
+        @keyframes cry {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(0.9) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .crying-emoji {
+            animation: cry 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shakeSad {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .shake-sad {
+            animation: shakeSad 0.3s ease-in-out infinite;
+        }
+
+        /* Rain cloud */
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        .sad-cloud {
+            animation: floatCloud 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Floating Emojis Background -->
+    <div id="emojiContainer" class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Emojis will be added by JavaScript -->
+    </div>
+
+    <!-- Multiple Floating Balloons -->
+    <div id="balloonsContainer">
+        <!-- Balloons will be added by JavaScript -->
+    </div>
+
+    <!-- Sparkle Effects -->
+    <div id="sparkleContainer" class="fixed inset-0 overflow-hidden pointer-events-none" style="z-index: 1;">
+        <!-- Sparkles will be added by JavaScript -->
+    </div>
+
+    <!-- Full Page Sad Effects -->
+    <div id="fullPageSadEffects" class="fixed inset-0 overflow-hidden pointer-events-none" style="z-index: 50; display: none;">
+        <!-- Sad effects will be added here by JavaScript -->
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landingPage" class="w-full max-w-2xl relative z-10">
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl glow-card p-8 md:p-12 text-center overflow-hidden relative border-4 border-white">
+            
+            <!-- Decorative rotating coins -->
+            <div class="absolute top-4 left-4 text-6xl opacity-20 rotate-slow">💰</div>
+            <div class="absolute top-4 right-4 text-6xl opacity-20 rotate-slow" style="animation-delay: -10s;">💸</div>
+            <div class="absolute bottom-4 left-8 text-5xl opacity-20 dance-animation">💵</div>
+            <div class="absolute bottom-4 right-8 text-5xl opacity-20 float-animation">🤑</div>
+            
+            <!-- Funny Badge -->
+            <div class="inline-block mb-4 px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full text-white font-bold bounce-animation">
+                <span class="blink-animation">🔥</span> Fine Calculator <span class="blink-animation">🔥</span>
+            </div>
+            
+            <!-- Welcome Text with slide animations -->
+            <h1 class="text-5xl font-bold text-gray-800 mb-4 slide-in-left">
+                Late Fine Calculator 
+                <span class="inline-block wiggle-animation">⏰</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-4 slide-in-right">
+                Calculate penalties for overdue payments with simple or compound interest 
+                <span class="inline-block float-animation">💵</span>
+            </p>
+            
+            <!-- Get Started Button with pulse -->
+            <button 
+                onclick="showCalculator()"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-xl pulse-animation relative shake-animation"
+            >
+                <span class="mr-2">🚀</span>
+                Get Started
+                <span class="ml-2">🧮</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Calculator Page (Hidden Initially) -->
+    <div id="calculatorPage" class="w-full max-w-2xl hidden relative z-10">
+        <!-- Main Card -->
+        <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-10 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <button 
+                    onclick="showLanding()"
+                    class="mb-4 text-indigo-600 hover:text-indigo-700 flex items-center gap-2 mx-auto font-semibold"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Back to Home
+                </button>
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Late Fine Calculator</h1>
+                <p class="text-gray-600">Calculate penalties for Broken Promise.</p>
+            </div>
+
+            <!-- Form -->
+            <form id="fineForm" class="space-y-6">
+                <!-- Promise Date -->
+                <div>
+                    <label for="promiseDate" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Promise Date
+                    </label>
+                    <input 
+                        type="date" 
+                        id="promiseDate" 
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all"
+                        required
+                    >
+                    <p id="dateError" class="text-red-500 text-sm mt-1 hidden">Promise date must be in the past</p>
+                </div>
+
+                <!-- Principal Amount -->
+                <div>
+                    <label for="principal" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Principal Amount ($)
+                    </label>
+                    <input 
+                        type="number" 
+                        id="principal" 
+                        step="0.01" 
+                        min="0.01"
+                        placeholder="Enter initial amount"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all"
+                        required
+                    >
+                </div>
+
+                <!-- Daily Interest Rate -->
+                <div>
+                    <label for="rate" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Daily Interest Rate (%)
+                    </label>
+                    <input 
+                        type="number" 
+                        id="rate" 
+                        step="0.01" 
+                        min="0"
+                        placeholder="Enter daily rate"
+                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all"
+                        required
+                    >
+                </div>
+
+                <!-- Interest Type -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-3">
+                        Interest Type
+                    </label>
+                    <div class="flex gap-6">
+                        <label class="flex items-center cursor-pointer group">
+                            <input 
+                                type="radio" 
+                                name="interestType" 
+                                value="simple" 
+                                checked
+                                class="w-5 h-5 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                            >
+                            <span class="ml-2 text-gray-700 group-hover:text-indigo-600 transition-colors">Simple Interest</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer group">
+                            <input 
+                                type="radio" 
+                                name="interestType" 
+                                value="compound"
+                                class="w-5 h-5 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                            >
+                            <span class="ml-2 text-gray-700 group-hover:text-indigo-600 transition-colors">Compound Interest</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <button 
+                    type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+                >
+                    Calculate Fine
+                </button>
+            </form>
+
+            <!-- Results Area -->
+            <div id="results" class="hidden mt-8 p-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl border-2 border-indigo-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Calculation Results</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow">
+                        <p class="text-sm text-gray-600 mb-1">Days Late</p>
+                        <p id="daysLate" class="text-3xl font-bold text-indigo-600">0</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow">
+                        <p class="text-sm text-gray-600 mb-1">Total Fine Amount</p>
+                        <p id="totalFine" class="text-3xl font-bold text-red-600">$0.00</p>
+                    </div>
+                </div>
+                <div class="mt-4 p-4 bg-white rounded-lg shadow">
+                    <p class="text-sm text-gray-600 mb-1">Calculation Details</p>
+                    <p id="calculationFormula" class="text-sm text-gray-700 font-mono"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-6 text-gray-600 text-sm">
+            <p>Simple Interest: A = P(1 + rt) | Compound Interest: A = P(1 + r)^t</p>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="sadMusic" loop>
+        <!-- Joy Bangla Jitbe Abar Nouka music -->
+        <source src="./music/nouka.mp3" type="audio/mpeg">
+        <source src="./music/nouka.mp3" type="audio/ogg">
+    </audio>
+
+    <!-- Results Modal Popup -->
+    <div id="resultsModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeResultsModal()">&times;</button>
+            
+            <div class="p-8 relative overflow-hidden">
+                <!-- Sad effects container for modal -->
+                <div id="modalSadEffects" class="absolute inset-0 pointer-events-none" style="z-index: 5;">
+                    <!-- Tears will be added here by JavaScript -->
+                </div>
+
+                <!-- Results Header -->
+                <div class="text-center mb-6 relative z-10">
+                    <div class="text-6xl mb-4 crying-emoji">😭</div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Your Fine Calculated!</h2>
+                    <p class="text-gray-600">Time to face the music... 💸</p>
+                </div>
+
+                <!-- Results Content -->
+                <div class="relative z-10">
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl shadow-lg transform hover:scale-105 transition-all">
+                            <p class="text-sm text-indigo-600 font-semibold mb-2">📅 Days Late</p>
+                            <p id="modalDaysLate" class="text-4xl font-bold text-indigo-700">0</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl shadow-lg transform hover:scale-105 transition-all">
+                            <p class="text-sm text-red-600 font-semibold mb-2">💰 Total Fine</p>
+                            <p id="modalTotalFine" class="text-4xl font-bold text-red-700">$0.00</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl shadow-lg mb-4">
+                        <p class="text-sm text-purple-600 font-semibold mb-2">🧮 Calculation Details</p>
+                        <p id="modalCalculationFormula" class="text-sm text-gray-700 font-mono break-words"></p>
+                    </div>
+
+                    <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4 mb-4">
+                        <p class="text-yellow-800 font-semibold text-center">
+                            <span class="text-2xl">💡</span> Pro tip: Being on time saves money! <span class="text-2xl">💡</span>
+                        </p>
+                    </div>
+
+                    <button 
+                        onclick="closeResultsModal()"
+                        class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-lg"
+                    >
+                        Got It! 😅
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Control Functions
+        function openResultsModal() {
+            const modal = document.getElementById('resultsModal');
+            modal.classList.add('show');
+            setTimeout(() => {
+                document.querySelector('.modal-content').classList.add('bounce');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+            
+            // Play sad music
+            const music = document.getElementById('sadMusic');
+            music.volume = 0.3; // Set volume to 30%
+            music.play().catch(error => {
+                console.log('Audio play failed:', error);
+                // Some browsers require user interaction before playing audio
+            });
+        }
+
+        function closeResultsModal() {
+            const modal = document.getElementById('resultsModal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                document.querySelector('.modal-content').classList.remove('bounce');
+                // Clear sad effects
+                document.getElementById('modalSadEffects').innerHTML = '';
+            }, 300);
+            document.body.style.overflow = 'auto';
+            
+            // Stop sad music
+            const music = document.getElementById('sadMusic');
+            music.pause();
+            music.currentTime = 0; // Reset to beginning
+        }
+
+        // Close modal on overlay click
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('resultsModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeResultsModal();
+                }
+            });
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeResultsModal();
+                }
+            });
+        });
+
+        // Create sad effects in modal
+        function createModalSadEffects() {
+            const container = document.getElementById('modalSadEffects');
+            const sadEmojis = ['😭', '😢', '😰', '😥', '😿', '💧', '💔', '😩', '😫', '😞'];
+            
+            // Create falling tears
+            const tearInterval = setInterval(() => {
+                const tear = document.createElement('div');
+                tear.className = 'tear';
+                tear.textContent = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+                tear.style.left = Math.random() * 100 + '%';
+                tear.style.animationDuration = (2 + Math.random() * 2) + 's';
+                
+                container.appendChild(tear);
+                
+                setTimeout(() => tear.remove(), 4000);
+            }, 300);
+
+            // Stop after 6 seconds
+            setTimeout(() => {
+                clearInterval(tearInterval);
+            }, 6000);
+        }
+
+        // Funny quotes rotation
+        const funnyQuotes = [
+            "Time is money... and you're running out of both!",
+            "Late fees: Because responsibility is overrated!",
+            "Your wallet called... it's crying!",
+            "Pro tip: Being on time is cheaper!",
+            "Compound interest: Your bank's favorite magic trick!",
+            "Remember: Fines grow faster than your excuses!",
+            "Breaking news: Time waits for no one!",
+            "Math doesn't care about your feelings!",
+            "Late payment: The gift that keeps on taking!",
+            "Your future self is judging you right now!"
+        ];
+
+        let quoteIndex = 0;
+        function rotateQuotes() {
+            const quoteElement = document.getElementById('quoteText');
+            if (quoteElement) {
+                quoteElement.textContent = funnyQuotes[quoteIndex];
+                quoteIndex = (quoteIndex + 1) % funnyQuotes.length;
+            }
+        }
+
+        // Animated counters
+        function animateCounters() {
+            let late = 0;
+            let onTime = 0;
+            let fines = 0;
+
+            const interval = setInterval(() => {
+                if (late < 9999) {
+                    late += Math.floor(Math.random() * 50) + 10;
+                    const elem = document.getElementById('lateCount');
+                    if (elem) elem.textContent = late.toLocaleString();
+                }
+                if (onTime < 5432) {
+                    onTime += Math.floor(Math.random() * 30) + 5;
+                    const elem = document.getElementById('onTimeCount');
+                    if (elem) elem.textContent = onTime.toLocaleString();
+                }
+                if (fines < 50000) {
+                    fines += Math.floor(Math.random() * 500) + 100;
+                    const elem = document.getElementById('finesPaid');
+                    if (elem) elem.textContent = fines.toLocaleString();
+                } else {
+                    clearInterval(interval);
+                }
+            }, 50);
+        }
+
+        // Create floating emojis
+        function createFloatingEmojis() {
+            const container = document.getElementById('emojiContainer');
+            const emojis = ['💰', '💸', '💵', '💴', '💶', '💷', '⏰', '📅', '📆', '🧮', '📊', '😭', '😱', '🤑', '💳', '🏦'];
+            
+            setInterval(() => {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji float-up';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.animationDuration = (8 + Math.random() * 4) + 's';
+                emoji.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+                
+                container.appendChild(emoji);
+                
+                // Remove emoji after animation completes
+                setTimeout(() => {
+                    emoji.remove();
+                }, 12000);
+            }, 1500);
+        }
+
+        // Create multiple floating balloons with delayed start
+        function createFloatingBalloons() {
+            const container = document.getElementById('balloonsContainer');
+            const balloonColors = [
+                '#ff6b9d', // pink
+                '#4facfe', // blue
+                '#43e97b', // green
+                '#fa709a', // rose
+                '#feca57', // yellow
+                '#48dbfb', // cyan
+                '#ff9ff3', // light pink
+                '#54a0ff'  // sky blue
+            ];
+
+            // All available images
+            const images = [
+                './image/sohan1.jpg',
+                './image/sohan2.jpg',
+                './image/sohan3.jpg',
+                './image/sohan4.jpg',
+                './image/sohan5.jpg'
+            ];
+
+            // Delay the balloon creation by 2 seconds so they appear suddenly
+            setTimeout(() => {
+                // Create 8 balloons with different animations
+                for (let i = 0; i < 8; i++) {
+                    // Stagger each balloon's appearance
+                    setTimeout(() => {
+                        const balloon = document.createElement('img');
+                        // Use images in rotation - if we have more balloons than images, repeat them
+                        balloon.src = images[i % images.length];
+                        balloon.alt = 'Balloon ' + (i + 1);
+                        balloon.className = 'floating-balloon balloon-breathe';
+                        balloon.style.border = `5px solid ${balloonColors[i]}`;
+                        balloon.style.width = (60 + Math.random() * 40) + 'px';
+                        balloon.style.height = balloon.style.width;
+                        balloon.style.opacity = '0';
+                        
+                        // Add varied breathing speed for each balloon
+                        balloon.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
+                        
+                        // Add error handling
+                        balloon.onerror = function() {
+                            console.log('Balloon image failed to load:', this.src);
+                        };
+                        
+                        balloon.onload = function() {
+                            console.log('Balloon', i + 1, 'loaded successfully with', this.src);
+                        };
+                        
+                        // Fade in effect
+                        setTimeout(() => {
+                            balloon.style.transition = 'opacity 0.5s ease-in';
+                            balloon.style.opacity = '1';
+                        }, 50);
+                        
+                        // Assign different animation patterns
+                        if (i === 0) {
+                            balloon.style.animation = 'floatAcross1 20s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                        } else if (i === 1) {
+                            balloon.style.animation = 'floatAcross2 18s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                        } else if (i === 2) {
+                            balloon.style.animation = 'floatAcross3 22s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                        } else if (i === 3) {
+                            balloon.style.animation = 'floatAcross4 19s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                        } else if (i === 4) {
+                            balloon.style.animation = 'floatUpDown 15s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                            balloon.style.left = '20%';
+                        } else if (i === 5) {
+                            balloon.style.animation = 'floatUpDown 17s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                            balloon.style.left = '80%';
+                        } else if (i === 6) {
+                            balloon.style.animation = 'floatAcross1 25s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                        } else {
+                            balloon.style.animation = 'floatAcross2 21s ease-in-out infinite';
+                            balloon.style.animationDelay = '0s';
+                        }
+                        
+                        container.appendChild(balloon);
+                    }, i * 300); // Each balloon appears 300ms after the previous one
+                }
+            }, 2000); // Wait 2 seconds before showing any balloons
+        }
+
+        // Create sparkle effects
+        function createSparkles() {
+            const container = document.getElementById('sparkleContainer');
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 2000);
+            }, 300);
+        }
+
+        // Stop all balloon animations
+        function stopBalloons() {
+            const balloons = document.querySelectorAll('.floating-balloon');
+            balloons.forEach(balloon => {
+                balloon.style.animationPlayState = 'paused';
+            });
+        }
+
+        // Resume balloon animations
+        function resumeBalloons() {
+            const balloons = document.querySelectorAll('.floating-balloon');
+            balloons.forEach(balloon => {
+                balloon.style.animationPlayState = 'running';
+            });
+        }
+
+        // Create sad/crying effects when fine is calculated
+        function createSadEffects(fineAmount) {
+            const container = document.getElementById('fullPageSadEffects');
+            container.innerHTML = ''; // Clear previous effects
+            container.style.display = 'block'; // Show container
+            
+            // Stop balloon animations
+            stopBalloons();
+            
+            const sadEmojis = ['😭', '😢', '😰', '😥', '😿', '💧', '💔', '😩', '😫', '😞'];
+            const funnyMessages = [
+                'Ouch! That hurts!',
+                'Your wallet is crying!',
+                'Time to break the piggy bank!',
+                'Maybe next time be on time? 😅',
+                'Your bank account: 📉',
+                'Procrastination is expensive!'
+            ];
+
+            // Add multiple crying clouds across the top
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'sad-cloud';
+                cloud.style.cssText = `position: absolute; top: 20px; left: ${20 + i * 15}%; font-size: 3rem; z-index: 15;`;
+                cloud.style.animationDelay = (i * 0.2) + 's';
+                cloud.innerHTML = '☁️';
+                container.appendChild(cloud);
+            }
+
+            // Add funny message at top center
+            const message = document.createElement('div');
+            message.className = 'shake-sad';
+            message.style.cssText = 'position: absolute; top: 100px; left: 50%; transform: translateX(-50%); background: rgba(255, 0, 0, 0.9); color: white; padding: 12px 24px; border-radius: 25px; font-weight: bold; font-size: 1.2rem; z-index: 60; white-space: nowrap; box-shadow: 0 4px 15px rgba(0,0,0,0.3);';
+            message.textContent = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+            container.appendChild(message);
+
+            // Create falling tears from top of page
+            const tearInterval = setInterval(() => {
+                const tear = document.createElement('div');
+                tear.className = 'tear';
+                tear.textContent = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+                tear.style.left = Math.random() * 100 + '%';
+                tear.style.top = '0';
+                tear.style.animationDuration = (2 + Math.random() * 2) + 's';
+                
+                container.appendChild(tear);
+                
+                setTimeout(() => tear.remove(), 4000);
+            }, 200);
+
+            // Stop creating tears and resume balloons after 8 seconds
+            setTimeout(() => {
+                clearInterval(tearInterval);
+                // Fade out sad effects
+                container.style.transition = 'opacity 1s';
+                container.style.opacity = '0';
+                setTimeout(() => {
+                    container.style.display = 'none';
+                    container.style.opacity = '1';
+                    resumeBalloons();
+                }, 1000);
+            }, 8000);
+
+            // Add corner crying emojis
+            const corners = [
+                { top: '10px', left: '10px' },
+                { top: '10px', right: '10px' },
+                { bottom: '10px', left: '10px' },
+                { bottom: '10px', right: '10px' }
+            ];
+
+            corners.forEach((pos, idx) => {
+                const emoji = document.createElement('div');
+                emoji.className = 'crying-emoji';
+                emoji.style.cssText = Object.entries(pos).map(([k, v]) => `${k}: ${v}`).join('; ') + '; position: absolute; font-size: 2rem; z-index: 15;';
+                emoji.style.animationDelay = (idx * 0.1) + 's';
+                emoji.textContent = sadEmojis[idx % sadEmojis.length];
+                container.appendChild(emoji);
+            });
+        }
+
+        // Initialize all animations
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingEmojis();
+            createFloatingBalloons();
+            createSparkles();
+            rotateQuotes();
+            setInterval(rotateQuotes, 3000);
+            setTimeout(animateCounters, 500);
+        });
+
+        // Page Navigation
+        function showCalculator() {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('calculatorPage').classList.remove('hidden');
+        }
+
+        function showLanding() {
+            document.getElementById('calculatorPage').classList.add('hidden');
+            document.getElementById('landingPage').classList.remove('hidden');
+            // Reset form
+            document.getElementById('fineForm').reset();
+            document.getElementById('dateError').classList.add('hidden');
+        }
+
+        const form = document.getElementById('fineForm');
+        const promiseDateInput = document.getElementById('promiseDate');
+        const dateError = document.getElementById('dateError');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateFine();
+        });
+
+        function calculateFine() {
+            // Get input values
+            const promiseDateValue = promiseDateInput.value;
+            const principal = parseFloat(document.getElementById('principal').value);
+            const dailyRate = parseFloat(document.getElementById('rate').value) / 100; // Convert percentage to decimal
+            const interestType = document.querySelector('input[name="interestType"]:checked').value;
+
+            // Validate promise date
+            const promiseDate = new Date(promiseDateValue);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            promiseDate.setHours(0, 0, 0, 0);
+
+            if (promiseDate >= today) {
+                dateError.classList.remove('hidden');
+                return;
+            } else {
+                dateError.classList.add('hidden');
+            }
+
+            // Calculate days late
+            const timeDiff = today - promiseDate;
+            const daysLate = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+
+            // Calculate fine based on interest type
+            let totalFine;
+            let formula;
+
+            if (interestType === 'simple') {
+                // Simple Interest: A = P(1 + rt)
+                totalFine = principal * (1 + dailyRate * daysLate);
+                formula = `A = ${principal.toFixed(2)} × (1 + ${(dailyRate * 100).toFixed(2)}% × ${daysLate}) = $${totalFine.toFixed(2)}`;
+            } else {
+                // Compound Interest: A = P(1 + r)^t
+                totalFine = principal * Math.pow(1 + dailyRate, daysLate);
+                formula = `A = ${principal.toFixed(2)} × (1 + ${(dailyRate * 100).toFixed(2)}%)^${daysLate} = $${totalFine.toFixed(2)}`;
+            }
+
+            // Display results in modal
+            document.getElementById('modalDaysLate').textContent = daysLate;
+            document.getElementById('modalTotalFine').textContent = `$${totalFine.toFixed(2)}`;
+            document.getElementById('modalCalculationFormula').textContent = formula;
+
+            // Open modal popup
+            openResultsModal();
+
+            // Create sad effects in modal
+            createModalSadEffects();
+        }
+
+        // Optional: Real-time validation
+        promiseDateInput.addEventListener('change', function() {
+            const promiseDate = new Date(this.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            promiseDate.setHours(0, 0, 0, 0);
+
+            if (promiseDate >= today) {
+                dateError.classList.remove('hidden');
+            } else {
+                dateError.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
